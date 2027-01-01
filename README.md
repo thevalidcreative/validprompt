@@ -44,7 +44,7 @@ Light and dark themes, keyboard shortcuts (`Ctrl /` or `⌘ /` lists them) and p
 
 ## Run it
 
-You need Node.js 22 or newer.
+You need Node.js 22.
 
 ```bash
 npm install
