@@ -1,83 +1,109 @@
-**ValidPrompt: AI-Powered Prompt Builder ✨**
+# ValidPrompt
 
-ValidPrompt is an innovative AI-powered prompt builder, designed to streamline your creative workflow. Simply input a concise idea, and this application leverages state-of-the-art AI to generate detailed, optimized prompts for large language models. It features a sleek user interface built with Next.js, a robust API for prompt generation and usage tracking, and integrates seamlessly with the OpenAI platform. 🚀
+A private workspace for writing, checking and keeping AI prompts. No account needed.
 
-## Overview
+**Live site:** https://validprompt.vercel.app
 
-ValidPrompt offers a dynamic platform for generating high-quality AI prompts from minimal input. It combines a modern Next.js frontend with an API layer that manages user requests, integrates with an external AI service, and tracks usage to ensure fair access.
+![The ValidPrompt workspace: a library on the left, a prompt in sections in the middle, and check results on the right](docs/screenshots/workspace-light.png)
 
-## Features
+| Dark theme, copying as API code | On a phone |
+| --- | --- |
+| ![Dark theme with the Copy panel open](docs/screenshots/workspace-dark.png) | ![The prompt check on a phone](docs/screenshots/phone-check.png) |
 
-*   **AI-Optimized Prompt Generation**: Craft detailed, high-quality prompts tailored for AI models like GPT-5-nano with just a few words of input.
-*   **Intuitive User Interface**: A modern, responsive, and animated user experience built with Next.js and Framer Motion.
-*   **Efficient & Fast**: Generate prompts rapidly, designed for quick iteration and seamless creative flow.
-*   **Usage Tracking & Rate Limiting**: The backend API includes a robust system to track daily usage per IP address and enforce a rate limit, ensuring responsible resource allocation.
-*   **Scalable Architecture**: Built on Next.js API routes with Prisma ORM for database interactions, offering a foundation for future scalability.
-*   **Cross-Origin Resource Sharing (CORS)**: Properly configured CORS for flexible integration.
+The screenshots were taken in test mode, which uses fixed sample text in place of a real AI.
 
-## Getting Started
+## What it does
 
-Follow these steps to set up and run the ValidPrompt project locally.
+**Works without AI, a server or a connection to one**
 
-### Installation
+- **Sections.** Task, context, role, examples, rules and output format, with different guidance for text, coding, image, video and agent prompts.
+- **Prompt check.** Finds vague words, conflicting instructions, leftover placeholders, pasted API keys, missing limits for agents and more. Choose a finding to select the words it is about. It uses fixed rules, so it can miss things or flag something that is fine.
+- **Questions.** A short list for each kind of prompt. Answers go into the right section.
+- **Variables.** Write `{{client_name}}` and fill it in when you copy.
+- **Library.** Folders, search, the last 50 versions of each prompt, import and export.
+- **Compare.** Any two versions or prompts, side by side, word by word.
+- **Copy** as Markdown, XML, JSON, plain text, or JavaScript, Python and cURL code for OpenAI and Claude.
+- **Share links** that hold only the parts you tick. The text is in the link after `#`, which browsers do not send to servers.
+- **17 starters** for seven lines of work.
 
-*   **Clone the Repository**:
-    ```bash
-    git clone https://github.com/your-username/validprompt.git
-    cd validprompt
-    ```
-*   **Install Dependencies**:
-    ```bash
-    npm install
-    ```
-*   **Set up Prisma**:
-    Initialize and generate the Prisma client based on the `schema.prisma` file, then apply the database schema.
-    ```bash
-    npx prisma generate
-    npx prisma db push
-    ```
+**With AI**
 
-### Environment Variables
+- **Write** a prompt from an idea.
+- **Ask** follow-up questions about your idea first.
+- **Improve** a prompt, with a list of what changed and why. Nothing is replaced until you accept it.
+- **Your own key.** Use OpenAI or Anthropic directly from your browser, without the site's daily limit.
 
-Create a `.env` file in the root directory and add the following variables:
+Light and dark themes, keyboard shortcuts (`Ctrl /` or `⌘ /` lists them) and phone layouts are included.
 
-*   `DATABASE_URL`: The URL for your database. For local development with SQLite, this will be:
-    ```
-    DATABASE_URL="file:./dev.db"
-    ```
-*   `OPENAI_API_KEY`: Your API key for accessing the OpenAI service.
-    ```
-    OPENAI_API_KEY="your_openai_api_key_here"
-    ```
+## Privacy
 
-### Running the Application
+- Prompts are stored in your browser only. Clearing site data deletes them, so export anything you want to keep.
+- AI requests made with the site's key pass through the server to the AI provider. The app does not log or store them.
+- Requests made with your own key go straight to the provider. The key is stored **unencrypted** in the browser: until the tab closes, or longer if you tick "Remember on this device".
+- To count daily use, the server stores a keyed hash of the visitor's address that changes every day. It does not store the address.
 
-Once installed and configured, you can start the development server:
+## Run it
+
+You need Node.js 22 or newer.
 
 ```bash
+npm install
 npm run dev
 ```
 
-The application will be accessible at `http://localhost:3000`.
+Open http://localhost:3000. No settings are required. To turn on AI, copy `.env.example` to `.env` and add a key. To try the interface with sample answers, set `AI_PROVIDER=fake`.
 
-## Usage
+### Settings
 
-1.  Navigate to `http://localhost:3000` in your web browser.
-2.  In the "Start Crafting Your Perfect Prompt" section, enter your initial idea, topic, or goal into the input field. Keep it concise (up to 250 characters).
-3.  Click the "Generate Prompt" button.
-4.  The AI-powered backend will process your input and display a detailed, optimized prompt in the "Your Generated Prompt" section.
-5.  Use the "Copy" button to easily copy the generated prompt to your clipboard.
+Every setting is optional and explained in [`.env.example`](.env.example). The main ones:
 
-## Technologies Used
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `AI_PROVIDER` | `openai`, `anthropic` or `fake` | `openai` |
+| `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` | Key for the chosen provider | none, AI off |
+| `AI_MODEL` | Model name | `gpt-6-luna` or `claude-haiku-5-5` |
+| `VISITOR_DAILY_LIMIT` | AI requests per visitor per day | 10 |
+| `SITE_DAILY_LIMIT` | AI requests for the whole site per day | 300 |
+| `DATABASE_URL`, `DIRECT_URL` | PostgreSQL, for counting use | none |
+| `USAGE_HASH_SECRET` | Secret for hashing addresses | derived from `DATABASE_URL` |
 
-| Technology         | Description                                        | Link                                                                        |
-| :----------------- | :------------------------------------------------- | :-------------------------------------------------------------------------- |
-| **Next.js**        | React framework for production (frontend & API)    | [Next.js](https://nextjs.org/)                                              |
-| **React**          | Frontend JavaScript library for building UIs       | [React](https://react.dev/)                                                 |
-| **TypeScript**     | Superset of JavaScript for type safety             | [TypeScript](https://www.typescriptlang.org/)                               |
-| **Tailwind CSS**   | Utility-first CSS framework for rapid styling      | [Tailwind CSS](https://tailwindcss.com/)                                    |
-| **Framer Motion**  | Production-ready motion library for React          | [Framer Motion](https://www.framer.com/motion/)                             |
-| **Prisma**         | Next-generation ORM for Node.js and TypeScript     | [Prisma](https://www.prisma.io/)                                            |
-| **SQLite**         | Lightweight, file-based relational database        | [SQLite](https://www.sqlite.org/index.html)                                 |
-| **Axios**          | Promise-based HTTP client for the browser and Node | [Axios](https://axios-http.com/)                                            |
-| **OpenAI API**     | AI service for advanced language models            | [OpenAI](https://openai.com/docs/api-reference)                             |
+In production, AI from the site's key stays off until there is a database, because the limits could not be enforced without one.
+
+### Deploy
+
+1. Create the table once: `npm run prisma:migrate`. Builds never change the database.
+2. Set the variables above on your host.
+3. Build with `npm run build`. On Vercel, `npm run deploy` does the same.
+
+Outside Vercel, set `TRUSTED_PROXY_HOPS` to the number of proxies in front of the app. Otherwise all visitors share one allowance.
+
+## How the budget is protected
+
+Each AI request must come from the site's own pages, fit the input limit, and pass the visitor limit and then the site-wide limit. Both limits are checked and counted in one database statement, so parallel requests cannot slip past. Answers have a length cap and a time limit, and stop when the visitor leaves. If the counter is down, no AI request is made.
+
+For a hard stop, also set a spending limit in your provider's dashboard.
+
+## Tests
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build && npm run test:e2e
+```
+
+Browser tests cover desktop and phone sizes, including automated accessibility checks. Database tests run when `TEST_DATABASE_URL` points to a disposable PostgreSQL. No test calls a real AI.
+
+## Code map
+
+| Path | Contents |
+| --- | --- |
+| `src/lib/prompt` | Sections, check, variables, formats, comparison, starters |
+| `src/lib/ai` | Provider interface, instructions, streaming format |
+| `src/lib/server` | Limits, visitor hashing, request handling |
+| `src/components` | The workspace |
+| `docs/ROADMAP.md` | Research, priorities and what is not planned |
+
+## License
+
+See [LICENSE](LICENSE).
