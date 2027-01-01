@@ -1,50 +1,100 @@
-@import url("https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --font-heading: "Clash Display", sans-serif;
-  --font-body: "Space Grotesk", sans-serif;
+  color-scheme: light dark;
+  --paper: light-dark(#eef1ec, #0f1613);
+  --sheet: light-dark(#fbfcfa, #17201c);
+  --ink: light-dark(#15201b, #e7ede8);
+  --muted: light-dark(#51605a, #a0b0a7);
+  --line: light-dark(#cfd7d1, #2d3a34);
+  --field: light-dark(#7d8b84, #67786f);
+  --pine: light-dark(#0c5a42, #7fdcb3);
+  --on-pine: light-dark(#ffffff, #07251a);
+  --pine-wash: light-dark(#dcebe3, #1d3329);
+  --marker: light-dark(#e4f06a, #545e12);
+  --tick: light-dark(#e4f06a, #07251a);
+  --fix: light-dark(#a82f14, #ff9f86);
+  --fix-wash: light-dark(#f7ded7, #43211a);
+  --note: light-dark(#6f4e00, #e8c56c);
+  --note-wash: light-dark(#f3e8c8, #352c14);
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-body);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-pine: var(--pine);
+  --color-on-pine: var(--on-pine);
+  --color-pine-wash: var(--pine-wash);
+  --color-marker: var(--marker);
+  --color-tick: var(--tick);
+  --color-fix: var(--fix);
+  --color-fix-wash: var(--fix-wash);
+  --color-note: var(--note);
+  --color-note-wash: var(--note-wash);
+  --font-sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html, body { height: 100%; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.5; }
+  button:not(:disabled), select, summary, label:has(input[type="checkbox"]), label:has(input[type="radio"]) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+  ::selection { background: var(--marker); color: var(--ink); }
+  ::placeholder { color: var(--muted); opacity: 1; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--pine); width: 1.05rem; height: 1.05rem; flex: none; }
+  dialog { margin: auto; color: inherit; }
+  dialog::backdrop { background: rgb(6 14 10 / 0.55); }
+  ins { text-decoration: none; background: var(--marker); border-radius: 2px; }
+  del { background: var(--fix-wash); text-decoration-color: var(--fix); border-radius: 2px; }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+    min-height: 2.5rem; padding: 0.4rem 0.9rem; border-radius: 6px;
+    border: 1px solid var(--field); background: var(--sheet); color: var(--ink);
+    font-weight: 550; line-height: 1.2; white-space: nowrap;
   }
+  .btn:hover:not(:disabled) { border-color: var(--pine); background: var(--pine-wash); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-main { background: var(--pine); border-color: var(--pine); color: var(--on-pine); }
+  .btn-main:hover:not(:disabled) { background: color-mix(in oklab, var(--pine) 88%, var(--ink)); }
+  .btn-quiet { background: transparent; border-color: transparent; }
+  .btn-icon { padding: 0; width: 2.5rem; }
+  .field {
+    width: 100%; min-height: 2.5rem; padding: 0.45rem 0.7rem; border-radius: 6px;
+    border: 1px solid var(--field); background: var(--sheet); color: var(--ink);
+  }
+  .link { color: var(--pine); font-weight: 550; text-decoration: underline; text-underline-offset: 3px; }
+  .prompt-text { font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.65; font-variant-ligatures: none; }
+
+  /* The hidden copy of the text sets the height, so the field grows as you type. */
+  .grow { display: grid; }
+  .grow::after { content: attr(data-value) " "; white-space: pre-wrap; visibility: hidden; border: 1px solid transparent; }
+  .grow > textarea { resize: none; overflow: hidden; }
+  .grow::after, .grow > textarea { grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; padding: 0.6rem 0.75rem; font: inherit; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-body);
+/* Small screens show one pane at a time, chosen in the bottom bar. */
+@media (max-width: 1023px) {
+  [data-pane] { display: none !important; }
+  [data-view="library"] [data-pane="library"],
+  [data-view="write"] [data-pane="write"],
+  [data-view="check"] [data-pane="side"],
+  [data-view="copy"] [data-pane="side"],
+  [data-view="versions"] [data-pane="side"] { display: flex !important; }
+  /* Below 16px, iOS zooms the page when a field gets focus. */
+  input:not(.text-2xl), select, textarea, .grow::after { font-size: 16px !important; }
 }
 
-/* Headings get the futuristic display font */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  letter-spacing: -0.5px;
-}
-
-/* Optional: Add smooth text rendering */
-body,
-h1,
-h2,
-h3,
-h4 {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@media (prefers-reduced-motion: no-preference) {
+  .writing::after { content: ""; display: inline-block; width: 0.5ch; height: 1em; margin-left: 2px; background: var(--pine); vertical-align: -0.15em; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
 }
